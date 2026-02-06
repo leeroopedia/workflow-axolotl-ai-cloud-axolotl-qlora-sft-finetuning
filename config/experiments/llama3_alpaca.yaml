@@ -1,0 +1,22 @@
+# Experiment: Llama-3.2-1B on Alpaca (QLoRA)
+# ===========================================
+# A lightweight experiment config that inherits most values from the default
+# and overrides only what's experiment-specific.
+
+base_model: "meta-llama/Llama-3.2-1B"
+
+datasets:
+  - path: "mhenrichsen/alpaca_2k_test"
+    type: "alpaca"
+    split: "train"
+
+sequence_len: 2048
+lora_r: 16
+lora_alpha: 32
+
+num_epochs: 3
+micro_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+
+output_dir: "./outputs/llama3-alpaca-qlora"
